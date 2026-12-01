@@ -24,6 +24,11 @@ public final class FitnessGoalDtos {
         public boolean isDateRangeValid() {
             return startDate == null || targetDate == null || !targetDate.isBefore(startDate);
         }
+
+        @AssertTrue(message = "Target weight must be between 20 and 400 kg")
+        public boolean isTargetWeightValid() {
+            return !"WEIGHT".equals(goalType) || (targetValue >= 20 && targetValue <= 400);
+        }
     }
 
     public record GoalResponse(String id, String title, String goalType, double targetValue, double currentValue,

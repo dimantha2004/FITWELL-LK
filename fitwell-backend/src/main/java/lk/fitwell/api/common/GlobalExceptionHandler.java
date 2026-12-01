@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -61,6 +62,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<ApiError> unexpected(Exception ex) {
+        // Spring's own client errors (wrong HTTP method, unsupported media type, ...) already carry a status.
+        if (ex instanceof ErrorResponse er && er.getStatusCode().is4xxClientError()) {
+            HttpStatus status = HttpStatus.valueOf(er.getStatusCode().value());
+            return ResponseEntity.status(status).headers(er.getHeaders())
+                    .body(ApiError.of(status.value(), status.getReasonPhrase(), er.getBody().getDetail()));
+        }
         log.error("Unhandled error", ex);
         return ResponseEntity.internalServerError().body(ApiError.of(500, "Internal Server Error",
                 "Something went wrong on the server"));

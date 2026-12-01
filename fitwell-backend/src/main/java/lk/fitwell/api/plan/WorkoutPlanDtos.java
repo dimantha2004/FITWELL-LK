@@ -10,7 +10,7 @@ import java.util.List;
 public final class WorkoutPlanDtos {
     private WorkoutPlanDtos() {}
 
-    public static final String CATEGORIES = "STRENGTH|CARDIO|HIIT|YOGA|RUNNING|WALKING|CYCLING|SPORTS|OTHER";
+    public static final String CATEGORIES = "STRENGTH|CARDIO|HIIT|YOGA|RUNNING|WALKING|CYCLING|CRICKET|VOLLEYBALL|ELLE|SPORTS|OTHER";
     public static final String DIFFICULTIES = "BEGINNER|INTERMEDIATE|ADVANCED";
 
     public record ExerciseDto(

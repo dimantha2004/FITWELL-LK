@@ -92,7 +92,7 @@ public abstract class OwnedCrudService<E extends OwnedEntity, Q extends SyncRequ
 
     private void ensureOwner(E entity, Long userId, String id) {
         if (!entity.getUser().getId().equals(userId)) {
-            // Deliberately vague: do not reveal that the id belongs to another account.
+            // The 409 shows that the id is taken, but not whose record it is or what it contains.
             throw new ConflictException("Id " + id + " is already in use", null);
         }
     }

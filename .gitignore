@@ -10,6 +10,10 @@ fitwell-backend/target/
 fitwell_app/build/
 fitwell_app/.dart_tool/
 
+# Python caches and the coursework brief
+__pycache__/
+/mobile.docx
+
 # IDE / OS
 .idea/
 .vscode/

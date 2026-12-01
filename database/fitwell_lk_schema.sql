@@ -1,7 +1,8 @@
 -- FitWell LK - MySQL database setup
--- Run in MySQL Workbench or: mysql -u root -p < database/fitwell_lk_schema.sql
--- The backend creates the same schema automatically with Flyway on first start
--- (fitwell-backend/src/main/resources/db/migration). This script is for manual setup and reference.
+-- REFERENCE ONLY. The backend creates this schema itself with Flyway on first start
+-- (fitwell-backend/src/main/resources/db/migration).
+-- Do not run this script and then start the backend: Flyway stops when it finds these tables
+-- without its migration history. Run it only against a database the backend will not use.
 
 CREATE DATABASE IF NOT EXISTS fitwell_lk CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE fitwell_lk;
