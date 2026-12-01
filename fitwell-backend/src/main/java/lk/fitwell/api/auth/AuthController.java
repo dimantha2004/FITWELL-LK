@@ -31,7 +31,7 @@ public class AuthController {
         return auth.login(req);
     }
 
-    /** Lightweight reachability check used by the app before syncing. */
+    /** Public reachability check for manual and scripted testing. The mobile app does not call it. */
     @GetMapping("/health")
     public Map<String, Object> health() {
         return Map.of("status", "UP", "time", Instant.now().toString());
