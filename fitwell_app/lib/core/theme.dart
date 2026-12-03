@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// FitWell LK colour palette. Each feature has its own accent so users can
-/// recognise a section at a glance (green = workouts, blue = water, ...).
+/// Each feature has its own accent colour.
 class AppColors {
   static const primary = Color(0xFF0F766E); // deep teal: brand, workouts
   static const energy = Color(0xFFF97362); // coral: calls to action, streaks
-  // Dark enough for white text on top: at least 4.5:1 (checked in stats_test.dart).
+  // At least 4.5:1 contrast with white text (checked in stats_test.dart).
   static const water = Color(0xFF0277BD);
   static const wellness = Color(0xFF7C3AED);
   static const goals = Color(0xFFB45309);

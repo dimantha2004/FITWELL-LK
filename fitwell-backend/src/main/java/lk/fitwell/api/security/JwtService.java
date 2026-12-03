@@ -15,10 +15,7 @@ import java.time.Instant;
 import java.util.Date;
 import java.util.Optional;
 
-/**
- * Issues and verifies HMAC signed JWTs. The subject claim holds the user id.
- * JJWT picks the algorithm from the key length: 32 bytes gives HS256, 48 bytes HS384, 64 bytes HS512.
- */
+/** Issues and verifies HMAC-signed JWTs; the subject is the user id. */
 @Service
 public class JwtService {
 

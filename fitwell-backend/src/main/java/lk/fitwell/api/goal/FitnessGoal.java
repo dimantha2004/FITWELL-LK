@@ -5,11 +5,7 @@ import lk.fitwell.api.common.OwnedEntity;
 
 import java.time.LocalDate;
 
-/**
- * A fitness goal. For SESSIONS, ACTIVE_MINUTES, HYDRATION_DAYS and WEIGHT goals the app
- * calculates progress from the user's logged data; currentValue is the manual progress
- * used by CUSTOM goals.
- */
+/** currentValue is only used by CUSTOM goals; the app calculates progress for the others. */
 @Entity
 @Table(name = "fitness_goals")
 public class FitnessGoal extends OwnedEntity {

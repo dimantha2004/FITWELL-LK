@@ -1,5 +1,4 @@
-/// Form validators. They mirror the Bean Validation rules on the backend so
-/// invalid data is caught on the phone, even when offline.
+/// Mirrors the backend's Bean Validation rules, so bad input is caught offline.
 class Validators {
   static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Workout category, shared by plans and logged sessions. `name.toUpperCase()` is the API value.
+/// `name.toUpperCase()` is the API value.
 enum WorkoutCategory {
   strength('Strength', Icons.fitness_center),
   cardio('Cardio', Icons.monitor_heart_outlined),
@@ -56,7 +56,7 @@ enum DrinkType {
   static DrinkType fromApi(String v) => values.firstWhere((e) => e.api == v, orElse: () => DrinkType.other);
 }
 
-/// How a goal's progress is measured. Everything except [custom] is calculated from logged data.
+/// Everything except [custom] is calculated from logged data.
 enum GoalType {
   sessions('Workout sessions', 'sessions', Icons.event_available, 'SESSIONS'),
   activeMinutes('Active minutes', 'min', Icons.timer_outlined, 'ACTIVE_MINUTES'),
