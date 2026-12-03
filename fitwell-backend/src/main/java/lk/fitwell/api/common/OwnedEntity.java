@@ -5,12 +5,7 @@ import lk.fitwell.api.user.User;
 
 import java.time.Instant;
 
-/**
- * Base class for every record that belongs to a user and is synchronised from the phone.
- * The id is a UUID generated on the device, so a record created offline keeps the same
- * identity on the server. updatedAt is the device's last-modified time and is used for
- * last-write-wins conflict detection.
- */
+/** User-owned synced record: the id is a device-generated UUID, updatedAt drives last-write-wins. */
 @MappedSuperclass
 public abstract class OwnedEntity {
 

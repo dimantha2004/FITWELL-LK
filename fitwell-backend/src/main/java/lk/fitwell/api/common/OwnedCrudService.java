@@ -9,15 +9,8 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 /**
- * Shared create/update/delete logic for all user-owned, synchronised records.
- * Feature services only describe how to copy request fields onto the entity and
- * how to turn an entity into a response (template method pattern).
- *
- * Sync rules implemented here:
- *  - create is idempotent: re-sending a POST with an id that already exists returns the stored record
- *  - update (PUT) is an upsert, so an offline create that never reached the server still succeeds
- *  - last-write-wins: an update older than the stored version is rejected with 409 + the current record
- *  - delete is idempotent: deleting an unknown id is not an error
+ * Shared CRUD for user-owned synced records: idempotent create and delete, PUT as upsert,
+ * and last-write-wins (an older update gets 409 with the current record).
  */
 public abstract class OwnedCrudService<E extends OwnedEntity, Q extends SyncRequest, R> {
 

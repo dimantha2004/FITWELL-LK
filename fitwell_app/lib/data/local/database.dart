@@ -35,13 +35,6 @@ class ExerciseListConverter extends TypeConverter<List<Exercise>, String> {
   String toSql(List<Exercise> value) => jsonEncode(value.map((e) => e.toJson()).toList());
 }
 
-// ---------------------------------------------------------------------------
-// Feature tables. Every synchronised table has:
-//   id        - UUID generated on the device (same id on the server)
-//   updatedAt - last local modification, used for last-write-wins
-//   synced    - false while the latest local change has not reached the server
-// ---------------------------------------------------------------------------
-
 class WorkoutPlans extends Table {
   TextColumn get id => text()();
   TextColumn get name => text().withLength(min: 1, max: 100)();
@@ -120,11 +113,10 @@ class FitnessGoals extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-/// Outbox: every local create/update/delete is recorded here in the same
-/// transaction as the data change, then replayed against the API in order.
+/// Outbox of local changes, replayed against the API in order.
 class PendingOps extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get resource => text()(); // API collection: plans, sessions, hydration, wellness, goals, users
+  TextColumn get resource => text()(); // API collection, e.g. plans
   TextColumn get recordId => text()();
   TextColumn get operation => text()(); // create | update | delete
   TextColumn get payload => text().nullable()(); // JSON body for create/update
@@ -150,12 +142,7 @@ class AppDatabase extends _$AppDatabase {
         },
       );
 
-  // ---------------- outbox ----------------
-
-  /// Records an operation. Older unsent operations for the same record are
-  /// replaced, because only the latest state needs to reach the server.
-  /// (They are deleted and a new row is inserted, never edited in place, so an
-  /// operation that is being sent right now can't be confused with the new one.)
+  /// Replaces older unsent operations for the same record; only the latest state matters.
   Future<void> enqueue(String resource, String recordId, String operation, Map<String, dynamic>? payload) async {
     await (delete(pendingOps)..where((o) => o.resource.equals(resource) & o.recordId.equals(recordId))).go();
     await into(pendingOps).insert(PendingOpsCompanion.insert(
@@ -167,8 +154,7 @@ class AppDatabase extends _$AppDatabase {
     ));
   }
 
-  /// Operations to send, oldest first. Plans go ahead of everything else because
-  /// the server unlinks a session whose plan it has not received yet.
+  /// Oldest first, plans before sessions so a session never points to an unknown plan.
   Future<List<PendingOp>> sendableOps() =>
       (select(pendingOps)
             ..where((o) => o.attempts.equals(0))
@@ -187,7 +173,7 @@ class AppDatabase extends _$AppDatabase {
 
   Future<void> removeOp(int id) => (delete(pendingOps)..where((o) => o.id.equals(id))).go();
 
-  /// The server rejected the operation: keep it, but do not send it again until the user retries.
+  /// Rejected by the server: kept, but not resent until the user retries.
   Future<void> markOpFailed(PendingOp op, String error) =>
       (update(pendingOps)..where((o) => o.id.equals(op.id)))
           .write(PendingOpsCompanion(attempts: Value(op.attempts + 1), lastError: Value(error)));

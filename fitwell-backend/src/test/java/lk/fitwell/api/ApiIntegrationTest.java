@@ -35,8 +35,6 @@ class ApiIntegrationTest {
         tokenB = register("Bimal Silva", unique("bimal"), "secret123");
     }
 
-    // ---------- authentication ----------
-
     @Test
     void registerValidatesInput() throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
@@ -87,8 +85,6 @@ class ApiIntegrationTest {
                         .contentType(MediaType.TEXT_PLAIN).content("x"))
                 .andExpect(status().isUnsupportedMediaType());
     }
-
-    // ---------- workout plans: full CRUD + sync rules ----------
 
     @Test
     void workoutPlanCrudSearchAndFilter() throws Exception {
@@ -160,8 +156,6 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$.fieldErrors.difficulty").exists())
                 .andExpect(jsonPath("$.fieldErrors.durationMinutes").exists());
     }
-
-    // ---------- other features ----------
 
     @Test
     void sessionLinksToPlanAndSurvivesPlanDeletion() throws Exception {
@@ -241,8 +235,6 @@ class ApiIntegrationTest {
         call(tokenA, put("/api/users/me"), body("fullName", "Alice P", "dailyWaterGoalMl", 100))
                 .andExpect(status().isBadRequest());
     }
-
-    // ---------- helpers ----------
 
     private String register(String name, String email, String password) throws Exception {
         String res = mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
