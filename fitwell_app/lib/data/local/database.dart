@@ -182,7 +182,7 @@ class AppDatabase extends _$AppDatabase {
 
   Stream<List<PendingOp>> watchOps() => (select(pendingOps)..orderBy([(o) => OrderingTerm.asc(o.id)])).watch();
 
-  /// Removes every user record, used on logout or when a different account signs in.
+  /// Removes every user record, used when a different account signs in.
   Future<void> clearAll() => transaction(() async {
         for (final table in allTables) {
           await delete(table).go();
