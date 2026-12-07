@@ -72,14 +72,6 @@ flutter build apk --release --dart-define=API_BASE_URL=http://192.168.1.10:8080/
 
 Tests: `flutter analyze` and `flutter test` (24 tests).
 
-## Helper files
-
-- `docs/FitWell_LK.postman_collection.json` - Postman collection for every endpoint (login stores the token automatically).
-- `docs/api-smoke-test.sh` - 21 live HTTP checks against a running server.
-- `docs/seed_demo_data.py` - creates `demo@fitwell.lk` / `Demo1234` with three weeks of history through the API (used for the demo and screenshots).
-- `docs/evidence/` - raw outputs of every test run, MySQL query results and test screenshots.
-- `docs/report/src/` and `docs/presentation/` - scripts that generate the report (DOCX + PDF), diagrams and slides.
-
 ## REST API
 
 All endpoints except `/api/auth/**` and `/api/health` require `Authorization: Bearer <jwt>`.
